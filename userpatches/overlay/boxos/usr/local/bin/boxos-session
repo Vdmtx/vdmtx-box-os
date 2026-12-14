@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+export XDG_CURRENT_DESKTOP=Openbox
+export XDG_SESSION_DESKTOP=boxos
+xset s off -dpms 2>/dev/null || true
+openbox &
+if command -v lxpolkit >/dev/null 2>&1; then
+  lxpolkit &
+fi
+exec python3 /opt/boxos/launcher.py

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+exec mpv --fs --hwdec=auto-safe --vo=gpu,xv,x11 --save-position-on-quit \
+  --sub-auto=fuzzy --slang=pt-BR,pt-br,por,pt,eng,en \
+  --script=/opt/boxos/autosub.lua -- "$1"

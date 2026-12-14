@@ -1,0 +1,8 @@
+server {
+    listen 80 default_server;
+    server_name _;
+    root /srv/boxos/host;
+    index index.html;
+    autoindex off;
+    location / { try_files $uri $uri/ =404; }
+}
