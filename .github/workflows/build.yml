@@ -1,0 +1,34 @@
+name: Box OS Alpha - RK3229
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'userpatches/**'
+      - '.github/workflows/build.yml'
+permissions:
+  contents: write
+concurrency:
+  group: boxos-rk322x
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: armbian/build@main
+        with:
+          armbian_token: ${{ secrets.GITHUB_TOKEN }}
+          armbian_board: rk322x-box
+          armbian_kernel_branch: current
+          armbian_release: trixie
+          armbian_target: build
+          armbian_ui: minimal
+          armbian_compress: sha,img,xz
+          armbian_runner_clean: 'yes'
+          armbian_release_tag: alpha-0.1-${{ github.run_number }}-${{ github.run_attempt }}
+          armbian_release_title: VDMTX Box OS Alpha 0.1 (experimental)
+          armbian_release_prerelease: 'true'
+          armbian_release_body: 'Experimental RK322x image. Not tested on hardware. External boot only; do not install to NAND.'
+          armbian_download_base_url: https://github.com/Vdmtx/vdmtx-box-os/releases/download/alpha-0.1-${{ github.run_number }}-${{ github.run_attempt }}
+          armbian_download_repository: ''
